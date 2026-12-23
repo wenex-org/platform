@@ -38,6 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `dispatcher`: a webhook that hangs no longer stops the events of every other client. @vhidvz
 - `watcher`: search takes changes and deletes of products, posts and messages it does not hold yet. @vhidvz
 - `watcher` reads five partitions at once: a burst of 10,000 changes is searchable in 25 s instead of 89 s. @vhidvz
+- Docs, `watcher`: a grant has no `status` or expiry; it leaves the cache when it is deleted. @vhidvz
 - `publisher`, `preserver`: a login refused while EMQX restarts no longer ends the process. @vhidvz
 - `cleaner` deletes old audits in one go every 10 minutes; it read the whole table every second and slowed logins. @vhidvz
 - `special`: stats of a saga still open no longer hold back everybody else's (15 s late with 40 open, now 2 to 4 s). @vhidvz
