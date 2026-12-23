@@ -7,6 +7,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- `special`: a shared-file `token` holding a Redis wildcard is refused; `*` could open a private file with a live link. @vhidvz
+
+### Changed
+
+- **Deploy `libs` and `apps/services` together:** the saga and reservation fixes below are split across both. @vhidvz
+- A single-row update, delete or destroy that matches no row answers 404 on every collection, no longer an empty 200. @vhidvz
+- `essential`: committing an aborted saga answers 424, no longer a 200 with the aborted row (LND-614). @vhidvz
+- `essential` opens its gRPC port last, once other instances can route to it; pm2 now waits 90 s for that on a reload. @vhidvz
+
+### Fixed
+
+- `essential`: a stage compiled 52 models and re-sent every index each time; once per process now, ~300 ms to ~15 ms. @vhidvz
+- `essential`: an aborted saga is stored as `ABORTED`; an unconfirmed commit answers 503 and is asked again later. @vhidvz
+- A file, message or location write whose commit took is no longer reported as failed when the confirmation is lost. @vhidvz
+- `essential`: a request that lands on the wrong instance while Kafka rebalances is sent again, not failed. @vhidvz
+- `essential`: a routed request no longer holds its Kafka partition, so one that never ends does not stop the rest. @vhidvz
+- `essential`: waiting behind an operation that never answers ends after 15 s with 503, and the work is never run late. @vhidvz
+- `financial`: a wallet named twice in one payment is debited and credited for both; the last used to win, making money. @vhidvz
+- `financial`: a payment whose saga expired as it was verified is no longer answered as `VERIFIED`. @vhidvz
+- `financial`: `verify` answers 503, not a failure, while it is not known whether its commit took; read it again. @vhidvz
+- `financial`: paying a wallet out to its last cent in fractions is no longer refused over a rounding error. @vhidvz
+- `essential`: the rollback job calls a saga aborted at once only when nobody holds it, not when the holder is silent. @vhidvz
+- `financial`: each payment holds its own share of a wallet, so releasing it twice frees nothing that is not its own. @vhidvz
+- `financial`: a wallet held to its last coin is not promised again, and money received since a hold is counted. @vhidvz
+- `financial`: collecting stats no longer dates a payment's later writes with the day its wallet was created. @vhidvz
+- `essential`: an abort that comes second to a commit leaves the saga `COMMITTED`. @vhidvz
+- `essential`: a stage that arrives as its saga ends is refused (424), no longer written outside the transaction. @vhidvz
+- `financial`: the TTL rollback cancels only a `PENDING` transaction; it no longer relabels a verified one. @vhidvz
+- `financial`: `verify` answers 409 for a verified transaction, so one saga cannot move its money twice. @vhidvz
+- `financial`: a payment whose `init` joined a saga is still canceled when its TTL expires. @vhidvz
+- `financial`: a canceled transaction can no longer be verified, and `abort` answers 409 once the money has moved. @vhidvz
+
 ## [1.7.9] - 2026-10-06
 
 ### Added

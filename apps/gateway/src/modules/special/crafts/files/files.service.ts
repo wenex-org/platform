@@ -11,6 +11,8 @@ import { PrivateService, PublicService } from './arts';
 
 const { PUBLIC_STORAGE, PRIVATE_STORAGE } = MINIO_CONFIG();
 
+const SHARE_TOKEN = /^[1-9A-HJ-NP-Za-km-z]+$/;
+
 @Injectable()
 export class FilesService {
   constructor(
@@ -29,6 +31,9 @@ export class FilesService {
       const [token, secret] = authorization.split(':');
       const { key } = shareLinKey('*', token);
       try {
+        // The token becomes part of a Redis pattern: only the alphabet it is minted from may enter, or `*` would match a
+        // link the caller was never given.
+        if (!SHARE_TOKEN.test(token)) throw new Error('invalid token');
         const keys = await this.redisService.keys(key);
         if (!keys.length) throw new Error('invalid token');
         const value = await this.redisService.get(keys[0]);
