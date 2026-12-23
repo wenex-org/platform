@@ -20,6 +20,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `financial`: a payment whose `init` joined a saga can be verified in it, and lands or vanishes with that saga. @vhidvz
+- A saga may stay open for its whole `ttl`: the compose files raise MongoDB's 60 s limit; set it on your own servers. @vhidvz
+- `essential`: a commit sent while a payment in the saga is half written answers 409; it stored that half. @vhidvz
+- `financial`: canceling and verifying a payment at once in the same saga ends as one of the two, in label and money. @vhidvz
+- `essential`: a saga is marked `COMMITTED` in the transaction it commits, so a crash there no longer calls it aborted. @vhidvz
+- `essential`: finding an open saga is a few Redis reads, not a scan of every key: 69 ms to 0.1 ms at 100,000 keys. @vhidvz
+- `essential` is started again by compose when it crashes. @vhidvz
+- A commit that fails says why, no longer `Cannot call abortTransaction after calling commitTransaction`. @vhidvz
+- A service whose Kafka consumer dies on an error starts it again after 5 s; it was deaf until the next deploy. @vhidvz
+- `observer`: an update to a row deleted since is counted; it was retried for ever and stopped every statistic behind it. @vhidvz
+- Workers: an event that can never succeed is logged and dropped; it was retried for ever and stopped the rest. @vhidvz
+- `logger`: an `x-request-id` that is no UUID stopped the whole audit trail; the record gets an id of its own. @vhidvz
+- `logger` writes partitions side by side: about 300 to 1,000 records a second on three instances. @vhidvz
+- `dispatcher`: after an outage a webhook gets everything that waited; it got one event, and the rest were forgotten. @vhidvz
+- `dispatcher`: a client never receives an older change of a document after a newer one, or loses the newest. @vhidvz
+- `dispatcher`: a webhook that hangs no longer stops the events of every other client. @vhidvz
+- `watcher`: search takes changes and deletes of products, posts and messages it does not hold yet. @vhidvz
+- `watcher` reads five partitions at once: a burst of 10,000 changes is searchable in 25 s instead of 89 s. @vhidvz
+- `publisher`, `preserver`: a login refused while EMQX restarts no longer ends the process. @vhidvz
+- `cleaner` deletes old audits in one go every 10 minutes; it read the whole table every second and slowed logins. @vhidvz
+- `special`: stats of a saga still open no longer hold back everybody else's (15 s late with 40 open, now 2 to 4 s). @vhidvz
 - `essential`: a stage compiled 52 models and re-sent every index each time; once per process now, ~300 ms to ~15 ms. @vhidvz
 - `essential`: an aborted saga is stored as `ABORTED`; an unconfirmed commit answers 503 and is asked again later. @vhidvz
 - A file, message or location write whose commit took is no longer reported as failed when the confirmation is lost. @vhidvz

@@ -59,6 +59,8 @@ services:
     environment:
       SERVICE_NAME: essential
       OTLP_SERVICE_NAME: essential
+    # it holds every open saga in memory: a crash that stays down stops all payments
+    restart: on-failure
     <<: *common
 
   financial:
