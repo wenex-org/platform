@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A single-row update, delete or destroy that matches no row answers 404 on every collection, no longer an empty 200. @vhidvz
 - `essential`: committing an aborted saga answers 424, no longer a 200 with the aborted row (LND-614). @vhidvz
 - `essential` opens its gRPC port last, once other instances can route to it; pm2 now waits 90 s for that on a reload. @vhidvz
+- `mcp`: MCP specs state the descriptive source-order scope; a normative document still goes to the owner. @vhidvz
 
 ### Fixed
 
