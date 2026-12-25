@@ -11,7 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- docs: Upgrade 1.7.x → 1.8.x guide: deploy together, raise MongoDB's transaction limit, verify, recover. @vhidvz
+- `command`: `redis migrate` converts 1.7 payment holds to 1.8's per-payment hashes; `--dry-run` plans. @vhidvz
+- docs: Upgrade 1.7.x → 1.8.x guide: Redis hold migration, deploy together, raise MongoDB's limit, verify. @vhidvz
 
 ### Security
 
