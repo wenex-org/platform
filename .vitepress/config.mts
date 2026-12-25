@@ -95,6 +95,10 @@ const sidebar: DefaultTheme.SidebarItem[] = [
             text: 'Upgrade 1.6.x → 1.7.x',
             link: '/getting-started/setup/upgrade-1-6-to-1-7',
           },
+          {
+            text: 'Upgrade 1.7.x → 1.8.x',
+            link: '/getting-started/setup/upgrade-1-7-to-1-8',
+          },
         ],
       },
       { text: 'Gateway', link: '/getting-started/gateway' },

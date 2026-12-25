@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-25
+
+### Added
+
+- docs: Upgrade 1.7.x → 1.8.x guide: deploy together, raise MongoDB's transaction limit, verify, recover. @vhidvz
+
 ### Security
 
 - `special`: a shared-file `token` holding a Redis wildcard is refused; `*` could open a private file with a live link. @vhidvz
@@ -651,7 +657,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - initial release 🎉​🎊​.
 
-[unreleased]: https://github.com/wenex-org/platform/compare/1.7.9...HEAD
+[unreleased]: https://github.com/wenex-org/platform/compare/1.8.0...HEAD
+[1.8.0]: https://github.com/wenex-org/platform/compare/1.7.9...1.8.0
 [1.7.9]: https://github.com/wenex-org/platform/compare/1.7.8...1.7.9
 [1.7.8]: https://github.com/wenex-org/platform/compare/1.7.7...1.7.8
 [1.7.7]: https://github.com/wenex-org/platform/compare/1.7.6...1.7.7
