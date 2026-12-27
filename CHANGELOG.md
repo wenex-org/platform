@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Require Node.js 22.13+ and npm ~10.9.2 for unflagged `node:sqlite` support. @vhidvz
+
 ## [1.8.0] - 2026-12-25
 
 ### Added
